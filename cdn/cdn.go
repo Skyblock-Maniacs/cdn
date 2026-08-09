@@ -2,12 +2,14 @@ package cdn
 
 import (
 	"os"
+	"time"
 
 	"github.com/Skyblock-Maniacs/cdn/internal/logger"
 	"github.com/aws/aws-sdk-go-v2/service/s3"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/gofiber/fiber/v2/middleware/helmet"
+	"github.com/gofiber/fiber/v2/middleware/limiter"
 	fiber_logger "github.com/gofiber/fiber/v2/middleware/logger"
 )
 
@@ -39,7 +41,11 @@ func Run(s3 *s3.Client) {
 		})
 	})
 
-	app.Get("/*", GetFileHandler)
+	app.Get("/*", limiter.New(limiter.Config{
+		Max:               20,
+		Expiration:        30 * time.Second,
+		LimiterMiddleware: limiter.SlidingWindow{},
+	}), GetFileHandler)
 	app.Post("/transcripts", middleware, PostTranscriptHandler)
 
 	logger.Error.Fatal(app.Listen(":" + os.Getenv("PORT")))

@@ -15,9 +15,9 @@ func main() {
 	}
 
 	s3 := s3.Connect(s3.Config{
-		Region: os.Getenv("AWS_REGION"),
-		EndpointURL: os.Getenv("AWS_ENDPOINT_URL"),
-		AccessKeyID: os.Getenv("AWS_ACCESS_KEY_ID"),
+		Region:          os.Getenv("AWS_REGION"),
+		EndpointURL:     os.Getenv("AWS_ENDPOINT_URL"),
+		AccessKeyID:     os.Getenv("AWS_ACCESS_KEY_ID"),
 		SecretAccessKey: os.Getenv("AWS_SECRET_ACCESS_KEY"),
 	})
 

@@ -7,20 +7,20 @@ import (
 )
 
 type Config struct {
-	Region string
-	EndpointURL  string
-	AccessKeyID  string
+	Region          string
+	EndpointURL     string
+	AccessKeyID     string
 	SecretAccessKey string
 }
 
-func Connect(opts Config) (*aws_s3.Client) {
+func Connect(opts Config) *aws_s3.Client {
 	return aws_s3.New(aws_s3.Options{
-		 AppID: "my-application/0.0.1",
-		 
-		 Region: opts.Region,
-		 BaseEndpoint: aws.String(opts.EndpointURL),
+		AppID: "my-application/0.0.1",
 
-		 Credentials: credentials.StaticCredentialsProvider{
+		Region:       opts.Region,
+		BaseEndpoint: aws.String(opts.EndpointURL),
+
+		Credentials: credentials.StaticCredentialsProvider{
 			Value: aws.Credentials{
 				AccessKeyID:     opts.AccessKeyID,
 				SecretAccessKey: opts.SecretAccessKey,
